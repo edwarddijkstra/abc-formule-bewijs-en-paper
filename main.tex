@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[dutch]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+
+\newtheorem*{stelling}{Stelling (abc-formule)}
+
+\title{Bewijs van de abc-formule}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{stelling}
+Laat $a$, $b$ en $c$ re\"ele getallen zijn met $a \neq 0$, en noem
+$D = b^2 - 4ac$ de discriminant. Dan geldt voor de vergelijking
+\[
+  ax^2 + bx + c = 0
+\]
+het volgende:
+\begin{itemize}
+  \item als $D > 0$, dan zijn er precies twee oplossingen:
+        $\displaystyle x = \frac{-b + \sqrt{D}}{2a}$ en
+        $\displaystyle x = \frac{-b - \sqrt{D}}{2a}$;
+  \item als $D = 0$, dan is er precies \'e\'en oplossing:
+        $\displaystyle x = -\frac{b}{2a}$;
+  \item als $D < 0$, dan zijn er geen re\"ele oplossingen.
+\end{itemize}
+\end{stelling}
+
+\begin{proof}
+We lossen de vergelijking op door kwadraat af te splitsen. Omdat $a \neq 0$
+mogen we beide kanten door $a$ delen:
+\begin{align*}
+  ax^2 + bx + c &= 0 \\
+  x^2 + \frac{b}{a}\,x + \frac{c}{a} &= 0 \\
+  x^2 + \frac{b}{a}\,x &= -\frac{c}{a}.
+\end{align*}
+Er geldt
+\[
+  \left(x + \frac{b}{2a}\right)^2 = x^2 + \frac{b}{a}\,x + \frac{b^2}{4a^2},
+\]
+dus we tellen aan beide kanten $\dfrac{b^2}{4a^2}$ op om links een kwadraat
+te krijgen:
+\begin{align*}
+  x^2 + \frac{b}{a}\,x + \frac{b^2}{4a^2} &= \frac{b^2}{4a^2} - \frac{c}{a} \\
+  \left(x + \frac{b}{2a}\right)^2 &= \frac{b^2}{4a^2} - \frac{4ac}{4a^2} \\
+  \left(x + \frac{b}{2a}\right)^2 &= \frac{b^2 - 4ac}{4a^2} = \frac{D}{4a^2}.
+  \tag{$*$}
+\end{align*}
+Elke stap is omkeerbaar, dus $x$ is een oplossing van de oorspronkelijke
+vergelijking precies dan als $x$ voldoet aan $(*)$.
+
+Omdat $a \neq 0$ is $4a^2 > 0$. Het teken van de rechterkant van $(*)$ is dus
+gelijk aan het teken van $D$. We onderscheiden drie gevallen.
+
+\medskip
+\noindent\textbf{Geval 1: $D > 0$.}
+De rechterkant van $(*)$ is positief, dus
+\[
+  x + \frac{b}{2a} = \sqrt{\frac{D}{4a^2}}
+  \quad\text{of}\quad
+  x + \frac{b}{2a} = -\sqrt{\frac{D}{4a^2}}.
+\]
+Er geldt $\sqrt{4a^2} = 2|a|$, dus
+$\sqrt{\dfrac{D}{4a^2}} = \dfrac{\sqrt{D}}{2|a|}$. Als $a > 0$ is dit
+$\dfrac{\sqrt{D}}{2a}$ en als $a < 0$ is dit $-\dfrac{\sqrt{D}}{2a}$. In beide
+gevallen krijgen we samen dezelfde twee mogelijkheden:
+\[
+  x + \frac{b}{2a} = \frac{\sqrt{D}}{2a}
+  \quad\text{of}\quad
+  x + \frac{b}{2a} = -\frac{\sqrt{D}}{2a}.
+\]
+Aan beide kanten $\dfrac{b}{2a}$ aftrekken geeft
+\[
+  x = \frac{-b + \sqrt{D}}{2a}
+  \quad\text{of}\quad
+  x = \frac{-b - \sqrt{D}}{2a}.
+\]
+Omdat $\sqrt{D} > 0$ zijn dit twee verschillende oplossingen.
+
+\medskip
+\noindent\textbf{Geval 2: $D = 0$.}
+Dan staat er $\left(x + \dfrac{b}{2a}\right)^2 = 0$, dus
+$x + \dfrac{b}{2a} = 0$, en dat geeft de enige oplossing
+$x = -\dfrac{b}{2a}$.
+
+\medskip
+\noindent\textbf{Geval 3: $D < 0$.}
+De rechterkant van $(*)$ is negatief, terwijl een kwadraat van een re\"eel
+getal nooit negatief is. Er is dus geen re\"ele $x$ die aan $(*)$ voldoet, en
+de vergelijking heeft geen re\"ele oplossingen.
+
+\medskip
+Samengevat: voor $D \geq 0$ worden de oplossingen gegeven door
+\[
+  x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a},
+\]
+en voor $D < 0$ zijn er geen re\"ele oplossingen.
+\end{proof}
+
+\end{document}
