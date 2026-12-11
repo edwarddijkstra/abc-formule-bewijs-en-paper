@@ -76,3 +76,10 @@ theorem abc_formule_D_negatief (a b c x : ℝ) (hD : b ^ 2 - 4 * a * c < 0) :
     linear_combination 4 * a * h
   have hnonneg : 0 ≤ (2 * a * x + b) ^ 2 := sq_nonneg _
   linarith
+
+-- Controle: Lean drukt per stelling af op welke axioma's ze steunt.
+-- Alleen `propext`, `Classical.choice` en `Quot.sound` (en geen `sorryAx`)
+-- betekent dat het bewijs volledig is.
+#print axioms abc_formule
+#print axioms abc_formule_D_nul
+#print axioms abc_formule_D_negatief
